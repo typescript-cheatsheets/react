@@ -528,7 +528,7 @@ function App() {
 }
 ```
 
-> If you still maintain code that targets React < 19, see the [forwardRef section](./forward-create-ref.md) for the legacy approach using `forwardRef<CountdownHandle, CountdownProps>`.
+> If you still maintain code that targets React < 19, see the [forwardRef section](./docs/basic/getting-started/forward-create-ref.md) for the legacy approach using `forwardRef<CountdownHandle, CountdownProps>`.
 
 #### Custom Hooks
 
