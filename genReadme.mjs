@@ -28,6 +28,13 @@ async function readContentFromPath(relativePath) {
     encoding: "utf8",
   });
   let MdContent = Fm(MdDoc.toString());
+  const docDir = path.posix.dirname(relativePath.replaceAll("\\", "/"));
+  if (docDir && docDir !== ".") {
+    MdContent.body = MdContent.body.replace(
+      /\]\(\.\/([^)#\s]+\.md(?:#[^)\s]*)?)\)/g,
+      (_, target) => `](./${path.posix.join(docDir, target)})`,
+    );
+  }
   let TableOfContents = Toc(MdContent.body).content;
   return {
     frontmatter: MdContent.attributes,
@@ -75,7 +82,7 @@ async function updateSectionWith(options) {
   updatedContents = updatedContents.replace(oldTocFences.regex, newTocFences);
   if (withToc)
     console.log(
-      `✅ 🗜️ Rewrote Table of Contents for '${md.frontmatter.title}'`
+      `✅ 🗜️ Rewrote Table of Contents for '${md.frontmatter.title}'`,
     );
   console.log(`✅ 📝 Rewrote Section for '${md.frontmatter.title}'`);
   return updatedContents;
@@ -139,7 +146,7 @@ function getFenceForSection(readme, sectionName, isToc = false) {
   } catch (err) {
     console.error(
       `🚨 You've encountered a ${err.name} ➜ ${err.message} \n` +
-        `💡 ProTip ➜ Please ensure the comments exist and are separated by a newline.`
+        `💡 ProTip ➜ Please ensure the comments exist and are separated by a newline.`,
     );
 
     console.error({ readme, sectionName });
